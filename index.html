@@ -662,8 +662,8 @@
         <a href="#projects">Open Source</a>
         <a href="#commissions">Commissions</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">
-        Hire / Commissions
+      <a class="btn btn-primary btn-sm" href="mailto:absurd570@gmail.com?subject=Custom%20AI%20%2F%20ComfyUI%20Inquiry">
+        Contact / Hire
       </a>
     </div>
   </header>
@@ -682,12 +682,12 @@
           I train lightweight ControlNets, high-resolution Tile restoration adapters, and image/video LoRAs — and build zero-dependency ComfyUI custom nodes and production web frontends around them.
         </p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">
-            Book a Commission on Ko-fi
+          <a class="btn btn-primary" href="mailto:absurd570@gmail.com?subject=Custom%20AI%20%2F%20ComfyUI%20Inquiry">
+            Email Me (absurd570@gmail.com)
           </a>
-          <a class="btn btn-secondary" href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">
-            Join Discord Community
-          </a>
+          <button type="button" class="btn btn-secondary" id="copyEmailHero" data-email="absurd570@gmail.com">
+            Copy Email
+          </button>
           <a class="btn btn-secondary" href="https://github.com/Xabsurd" target="_blank" rel="noopener">
             GitHub
           </a>
@@ -848,7 +848,7 @@
             <div class="section-kicker">Custom Services</div>
             <h2>Commissions &amp; Freelance Engineering</h2>
             <p class="section-desc">
-              Need a private model trained on your IP/style or a custom ComfyUI pipeline built for your team? Pricing is flexible based on scope, base model, and complexity — request a quote on Ko-fi or message me on Discord.
+              Need a private model trained on your IP/style or a custom ComfyUI pipeline built for your team? Pricing is flexible based on scope, base model, and complexity — send me an email with your requirements for a custom quote.
             </p>
           </div>
         </div>
@@ -864,7 +864,7 @@
               <li>Dataset curation, captioning &amp; multi-epoch validation</li>
               <li>Private delivery + ready-to-use ComfyUI workflow</li>
             </ul>
-            <a class="btn btn-secondary btn-sm" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">View on Ko-fi</a>
+            <a class="btn btn-secondary btn-sm" href="mailto:absurd570@gmail.com?subject=Custom%20LoRA%20Training%20Inquiry">Inquire via Email</a>
           </div>
 
           <div class="service-card featured">
@@ -877,7 +877,7 @@
               <li>Model architecture patches &amp; VRAM/speed optimization</li>
               <li>Clean web frontend UI wrapped around ComfyUI API</li>
             </ul>
-            <a class="btn btn-primary btn-sm" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">Request Custom Dev</a>
+            <a class="btn btn-primary btn-sm" href="mailto:absurd570@gmail.com?subject=Custom%20ComfyUI%20Node%20%2F%20Pipeline%20Inquiry">Request Custom Dev</a>
           </div>
 
           <div class="service-card">
@@ -890,7 +890,7 @@
               <li>Full PyTorch training + matching ComfyUI inference node</li>
               <li>Dedicated technical support &amp; deployment guide</li>
             </ul>
-            <a class="btn btn-secondary btn-sm" href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">Discuss on Discord</a>
+            <a class="btn btn-secondary btn-sm" href="mailto:absurd570@gmail.com?subject=Custom%20ControlNet%20%2F%20Adapter%20Inquiry">Discuss via Email</a>
           </div>
         </div>
 
@@ -898,12 +898,12 @@
           <div>
             <h3>Have a specific model, workflow, or tool in mind?</h3>
             <p>
-              Join the Discord server for fast direct discussion, early-access releases, and workflow support — or book a slot directly through Ko-fi Commissions.
+              Email me directly at <strong>absurd570@gmail.com</strong> with your target base model, references, and timeline — I usually reply within 24 hours with a clear plan and quote.
             </p>
           </div>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a class="btn btn-primary" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">Ko-fi Commissions</a>
-            <a class="btn btn-secondary" href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">Discord Server</a>
+            <a class="btn btn-primary" href="mailto:absurd570@gmail.com?subject=Custom%20AI%20Project%20Inquiry">Send Email</a>
+            <button type="button" class="btn btn-secondary" id="copyEmailBanner" data-email="absurd570@gmail.com">Copy absurd570@gmail.com</button>
           </div>
         </div>
       </div>
@@ -914,11 +914,10 @@
     <div class="container footer-inner">
       <div>© 2026 Xabsurd — Independent AI Developer &amp; Model Trainer</div>
       <div class="social-row">
+        <a href="mailto:absurd570@gmail.com">absurd570@gmail.com</a>
         <a href="https://github.com/Xabsurd" target="_blank" rel="noopener">GitHub</a>
         <a href="https://civitai.com/user/Xabsurd" target="_blank" rel="noopener">Civitai</a>
         <a href="https://huggingface.co/Xabsurd" target="_blank" rel="noopener">Hugging Face</a>
-        <a href="https://ko-fi.com/xabsurd" target="_blank" rel="noopener">Ko-fi</a>
-        <a href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">Discord</a>
         <a href="https://x.com/X__ABSURD" target="_blank" rel="noopener">X / Twitter</a>
       </div>
     </div>
@@ -1066,6 +1065,21 @@
     });
 
     setSplit(50);
+
+    document.querySelectorAll('[data-email]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-email');
+        const original = btn.textContent;
+        try {
+          await navigator.clipboard.writeText(email);
+          btn.textContent = 'Copied!';
+        } catch (_) {
+          window.location.href = 'mailto:' + email;
+          return;
+        }
+        setTimeout(() => { btn.textContent = original; }, 1800);
+      });
+    });
   </script>
 </body>
 </html>
