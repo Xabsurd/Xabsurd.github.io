@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xabsurd — AI Model Trainer & ComfyUI Custom Node Developer</title>
+  <meta name="description" content="Indie AI model trainer & ComfyUI developer building lightweight ControlNets, Tile upscalers, LoRAs, and zero-dependency ComfyUI custom nodes. Open for commissions." />
+  <meta property="og:title" content="Xabsurd — AI Model Trainer & ComfyUI Developer" />
+  <meta property="og:description" content="Creator of Krea 2 & MOSS RGB Tile ControlNets (LLLite), LoRAs, and ComfyUI custom nodes. Interactive 4x Before/After demos & custom commissions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xabsurd.github.io/" />
+  <meta property="og:image" content="https://xabsurd.github.io/assets/showcase/drone_cat_after.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --bg-elev: #10141e;
+      --bg-card: #131826;
+      --bg-card-hover: #182032;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #eef2ff;
+      --muted: #98a2b8;
+      --accent: #4ade80;
+      --accent-soft: rgba(74, 222, 128, 0.14);
+      --accent-2: #60a5fa;
+      --accent-2-soft: rgba(96, 165, 250, 0.14);
+      --radius: 16px;
+      --max-w: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(74, 222, 128, 0.10), transparent 60%),
+        radial-gradient(800px 500px at 85% 0%, rgba(96, 165, 250, 0.10), transparent 60%),
+        var(--bg);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 11, 16, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #05130a;
+      box-shadow: 0 8px 24px rgba(74, 222, 128, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: #6ee79a;
+      box-shadow: 0 10px 28px rgba(74, 222, 128, 0.30);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-sm { padding: 7px 14px; font-size: 0.85rem; border-radius: 8px; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      color: #86efac;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-pill .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, #ffffff 10%, #86efac 55%, #93c5fd 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 40px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 640px;
+      margin-top: 6px;
+    }
+
+    /* Interactive Before/After Showcase */
+    .showcase-shell {
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+
+    .showcase-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 0 4px;
+    }
+
+    .showcase-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .showcase-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .meta-tag {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .meta-tag.green {
+      background: var(--accent-soft);
+      border-color: rgba(74, 222, 128, 0.3);
+      color: #86efac;
+    }
+
+    .compare-stage-wrap {
+      display: flex;
+      justify-content: center;
+      background: #05070b;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .compare-stage {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      max-height: 70vh;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .compare-stage img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .compare-before-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 50% 0 0);
+    }
+
+    .compare-before-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+      transform: translateX(-1px);
+      pointer-events: none;
+    }
+
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(10, 14, 22, 0.88);
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .compare-badge {
+      position: absolute;
+      top: 14px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      backdrop-filter: blur(8px);
+      pointer-events: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .badge-left {
+      left: 14px;
+      background: rgba(10, 12, 18, 0.78);
+      color: #f8fafc;
+    }
+
+    .badge-right {
+      right: 14px;
+      background: rgba(6, 26, 15, 0.82);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .thumb-btn {
+      position: relative;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .thumb-btn:hover {
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-2px);
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22);
+    }
+
+    .thumb-btn img {
+      display: block;
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+    }
+
+    .thumb-label {
+      padding: 6px 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .showcase-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Projects Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-2-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.25);
+    }
+
+    .pill.green {
+      background: var(--accent-soft);
+      color: #86efac;
+      border-color: rgba(74, 222, 128, 0.28);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      flex: 1;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Services / Commissions */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .service-card.featured {
+      border-color: rgba(74, 222, 128, 0.38);
+      background: linear-gradient(180deg, rgba(74, 222, 128, 0.06), var(--bg-card) 45%);
+    }
+
+    .price-tag {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .service-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 4px 0 8px;
+      flex: 1;
+    }
+
+    .service-list li::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .cta-banner {
+      margin-top: 28px;
+      background: linear-gradient(120deg, rgba(74, 222, 128, 0.12), rgba(96, 165, 250, 0.10));
+      border: 1px solid rgba(74, 222, 128, 0.28);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cta-banner h3 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .cta-banner p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .social-row a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .services-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .thumb-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding-top: 44px; }
+      .thumb-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cta-banner { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Xabsurd</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#showcase">Live Demo</a>
+        <a href="#projects">Open Source</a>
+        <a href="#commissions">Commissions</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">
+        Hire / Commissions
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="status-pill">
+          <span class="pulse"></span>
+          Open for Custom LoRA, ControlNet &amp; ComfyUI Commissions
+        </div>
+        <h1>
+          <span class="gradient-text">AI Model Trainer &amp; ComfyUI Systems Engineer</span>
+        </h1>
+        <p class="hero-sub">
+          I train lightweight ControlNets, high-resolution Tile restoration adapters, and image/video LoRAs — and build zero-dependency ComfyUI custom nodes and production web frontends around them.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">
+            Book a Commission on Ko-fi
+          </a>
+          <a class="btn btn-secondary" href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">
+            Join Discord Community
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/Xabsurd" target="_blank" rel="noopener">
+            GitHub
+          </a>
+          <a class="btn btn-secondary" href="https://civitai.com/user/Xabsurd" target="_blank" rel="noopener">
+            Civitai Models
+          </a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val">1.3M+</div>
+            <div class="stat-label">Model Generations on Civitai</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">36K+</div>
+            <div class="stat-label">Model Downloads</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">135 MB</div>
+            <div class="stat-label">Krea 2 RGB Tile LLLite Size</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val">8 Steps</div>
+            <div class="stat-label">4x Restoration on krea2_turbo</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Interactive 4x Before / After Demo</div>
+            <h2>Krea 2 High-Res Tile ControlNet (LLLite v1.0)</h2>
+            <p class="section-desc">
+              Drag the slider to inspect 4x restoration on real-world compressed web JPEGs, 3D game art, architecture, and macro photography — all rendered in 8 steps on <code>krea2_turbo_bf16</code>.
+            </p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" href="https://civitai.com/models/3081741/krea2-tile-control?modelVersionId=3514236" target="_blank" rel="noopener">
+              Download Weights (Civitai)
+            </a>
+            <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-Krea2-LLLite" target="_blank" rel="noopener">
+              ComfyUI Node (GitHub)
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase-shell">
+          <div class="showcase-topbar">
+            <div class="showcase-meta">
+              <span class="showcase-title" id="demoTitle">Real Drone Cat (22KB Web JPEG)</span>
+              <span class="meta-tag" id="demoRes">550×366 → 2200×1464</span>
+              <span class="meta-tag green" id="demoCfg">4x • 8-step Turbo • str=0.78</span>
+            </div>
+            <span class="meta-tag">Drag slider or use ← / → keys</span>
+          </div>
+
+          <div class="compare-stage-wrap">
+            <div class="compare-stage" id="compareStage" tabindex="0" aria-label="Before and after comparison slider">
+              <img id="afterImg" src="assets/showcase/drone_cat_after.webp" alt="After Krea 2 Tile 4x restoration" />
+              <div class="compare-before-layer" id="beforeLayer">
+                <img id="beforeImg" src="assets/showcase/drone_cat_before.webp" alt="Before low-resolution input" />
+              </div>
+              <div class="compare-divider" id="compareDivider"></div>
+              <div class="compare-handle" id="compareHandle" aria-hidden="true">⇄</div>
+              <div class="compare-badge badge-left" id="badgeBefore">BEFORE (550×366)</div>
+              <div class="compare-badge badge-right" id="badgeAfter">AFTER • Krea2 Tile v1 (2200×1464)</div>
+            </div>
+          </div>
+
+          <div class="thumb-strip" id="thumbStrip"></div>
+
+          <div class="showcase-footer">
+            <span>Direct RGB Q/K/V injection • Anti-4:2:0 JPEG &amp; anti-ringing • Zero extra Python dependencies</span>
+            <span>Ready-to-use ComfyUI workflow JSON included on Civitai</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Featured Work</div>
+            <h2>Open-Source ComfyUI Nodes &amp; Released Models</h2>
+            <p class="section-desc">
+              Production-tested inference plugins, ControlNet architectures, and developer tools maintained under <strong>Xabsurd</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="pill green">ComfyUI V3 Node + ControlNet</span>
+            </div>
+            <h3>ComfyUI-Krea2-LLLite</h3>
+            <p>
+              Independent RGB Tile ControlNet (LLLite, 135 MB, rank 64) for Krea 2 Raw &amp; Turbo. Injects control directly into image-token Q/K/V projections with zero extra dependencies, full LoRA compatibility, and an optional VAE Color Guide node.
+            </p>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-Krea2-LLLite" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-secondary btn-sm" href="https://civitai.com/models/3081741/krea2-tile-control?modelVersionId=3514236" target="_blank" rel="noopener">Model Weights</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="pill green">ComfyUI Node + HF Model</span>
+            </div>
+            <h3>ComfyUI-MOSS-LLLite</h3>
+            <p>
+              Anima-style independent RGB LLLite Tile ControlNet and ComfyUI inference node for MOSS-Image, enabling high-resolution restoration and controllable detail enhancement.
+            </p>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-MOSS-LLLite" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-secondary btn-sm" href="https://huggingface.co/Xabsurd/MOSS-Image-Tile-Control" target="_blank" rel="noopener">Hugging Face</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="pill">ComfyUI Utility</span>
+            </div>
+            <h3>ComfyUI-Index-Translate</h3>
+            <p>
+              Local prompt translation nodes for ComfyUI supporting 32 languages, 2B/9B/35B model tiers, automatic model download, simple/pro UI modes, and optional CPU offloading.
+            </p>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-Index-Translate" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="pill">Full-Stack / Desktop Tool</span>
+            </div>
+            <h3>anySCP &amp; Custom AI Web UIs</h3>
+            <p>
+              Beyond diffusion model training, I build clean cross-platform tools and web applications — including <strong>anySCP</strong> (open-source SSH/SFTP/S3 client) and custom frontend portals wrapped around ComfyUI APIs.
+            </p>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/anySCP" target="_blank" rel="noopener">anySCP on GitHub</a>
+              <a class="btn btn-secondary btn-sm" href="https://huggingface.co/Xabsurd" target="_blank" rel="noopener">Hugging Face</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="commissions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Custom Services</div>
+            <h2>Commissions &amp; Freelance Engineering</h2>
+            <p class="section-desc">
+              Need a private model trained on your IP/style or a custom ComfyUI pipeline built for your team? Book directly on Ko-fi or message me on Discord for a custom quote.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <span class="pill">Model Training</span>
+            <h3>Custom Image &amp; Video LoRA</h3>
+            <div class="price-tag">From $60+</div>
+            <ul class="service-list">
+              <li>Character, visual style, product &amp; brand LoRAs</li>
+              <li>Krea 2, Flux, MiniMax, Wan &amp; open-source bases</li>
+              <li>Dataset curation, captioning &amp; multi-epoch validation</li>
+              <li>Private delivery + ready-to-use ComfyUI workflow</li>
+            </ul>
+            <a class="btn btn-secondary btn-sm" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">View on Ko-fi</a>
+          </div>
+
+          <div class="service-card featured">
+            <span class="pill green">Most Requested</span>
+            <h3>ComfyUI Nodes &amp; Pipelines</h3>
+            <div class="price-tag">From $150+</div>
+            <ul class="service-list">
+              <li>Zero-dependency Python V3 custom nodes</li>
+              <li>High-res tiled upscaling &amp; batch processing workflows</li>
+              <li>Model architecture patches &amp; VRAM/speed optimization</li>
+              <li>Clean web frontend UI wrapped around ComfyUI API</li>
+            </ul>
+            <a class="btn btn-primary btn-sm" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">Request Custom Dev</a>
+          </div>
+
+          <div class="service-card">
+            <span class="pill">Advanced R&amp;D</span>
+            <h3>Custom ControlNet / Adapters</h3>
+            <div class="price-tag">Custom Quote</div>
+            <ul class="service-list">
+              <li>Lightweight LLLite / RGB Tile / spatial ControlNets</li>
+              <li>Custom real-world degradation &amp; restoration pipelines</li>
+              <li>Full PyTorch training + matching ComfyUI inference node</li>
+              <li>Dedicated technical support &amp; deployment guide</li>
+            </ul>
+            <a class="btn btn-secondary btn-sm" href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">Discuss on Discord</a>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h3>Have a specific model, workflow, or tool in mind?</h3>
+            <p>
+              Join the Discord server for fast direct discussion, early-access releases, and workflow support — or book a slot directly through Ko-fi Commissions.
+            </p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://ko-fi.com/xabsurd/commissions" target="_blank" rel="noopener">Ko-fi Commissions</a>
+            <a class="btn btn-secondary" href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">Discord Server</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 Xabsurd — Independent AI Developer &amp; Model Trainer</div>
+      <div class="social-row">
+        <a href="https://github.com/Xabsurd" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://civitai.com/user/Xabsurd" target="_blank" rel="noopener">Civitai</a>
+        <a href="https://huggingface.co/Xabsurd" target="_blank" rel="noopener">Hugging Face</a>
+        <a href="https://ko-fi.com/xabsurd" target="_blank" rel="noopener">Ko-fi</a>
+        <a href="https://discord.gg/pAcCMKx5FS" target="_blank" rel="noopener">Discord</a>
+        <a href="https://x.com/X__ABSURD" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DEMOS = [
+      {
+        id: 'drone_cat',
+        label: 'Real Drone Cat',
+        title: 'Real Drone Cat (22KB Web JPEG)',
+        before: 'assets/showcase/drone_cat_before.webp',
+        after: 'assets/showcase/drone_cat_after.webp',
+        beforeRes: '550×366',
+        afterRes: '2200×1464',
+        cfg: '4x • 8-step Turbo • str=0.78'
+      },
+      {
+        id: 'jetpack_cat',
+        label: 'OW2 Jetpack Cat',
+        title: 'Overwatch 2 Jetpack Cat (3D Game Art)',
+        before: 'assets/showcase/jetpack_cat_before.webp',
+        after: 'assets/showcase/jetpack_cat_after.webp',
+        beforeRes: '600×463',
+        afterRes: '2400×1848',
+        cfg: '4x • 8-step Turbo • str=0.70'
+      },
+      {
+        id: 'venice_canal',
+        label: 'Venice Canal',
+        title: 'Venice Canal Architecture (4x Detail Recovery)',
+        before: 'assets/showcase/venice_canal_before.webp',
+        after: 'assets/showcase/venice_canal_after.webp',
+        beforeRes: '456×324',
+        afterRes: '1824×1296',
+        cfg: '4x • 8-step Turbo • str=0.75'
+      },
+      {
+        id: 'tiger_portrait',
+        label: 'Tiger Portrait',
+        title: 'Wildlife Fur & Whiskers Restoration',
+        before: 'assets/showcase/tiger_portrait_before.webp',
+        after: 'assets/showcase/tiger_portrait_after.webp',
+        beforeRes: '456×324',
+        afterRes: '1824×1296',
+        cfg: '4x • 8-step Turbo • str=0.75'
+      },
+      {
+        id: 'scifi_mecha',
+        label: 'Sci-Fi Mecha',
+        title: 'Hard-Surface Sci-Fi Mecha Concept',
+        before: 'assets/showcase/scifi_mecha_before.webp',
+        after: 'assets/showcase/scifi_mecha_after.webp',
+        beforeRes: '544×272',
+        afterRes: '2176×1088',
+        cfg: '4x • 8-step Turbo • str=0.75'
+      },
+      {
+        id: 'butterfly',
+        label: 'Butterfly Macro',
+        title: 'Macro Wing Texture & Bokeh Cleanup',
+        before: 'assets/showcase/butterfly_before.webp',
+        after: 'assets/showcase/butterfly_after.webp',
+        beforeRes: '324×456',
+        afterRes: '1296×1824',
+        cfg: '4x • 8-step Turbo • str=0.75'
+      }
+    ];
+
+    const stage = document.getElementById('compareStage');
+    const beforeLayer = document.getElementById('beforeLayer');
+    const divider = document.getElementById('compareDivider');
+    const handle = document.getElementById('compareHandle');
+    const beforeImg = document.getElementById('beforeImg');
+    const afterImg = document.getElementById('afterImg');
+    const demoTitle = document.getElementById('demoTitle');
+    const demoRes = document.getElementById('demoRes');
+    const demoCfg = document.getElementById('demoCfg');
+    const badgeBefore = document.getElementById('badgeBefore');
+    const badgeAfter = document.getElementById('badgeAfter');
+    const thumbStrip = document.getElementById('thumbStrip');
+
+    let currentPct = 50;
+    let dragging = false;
+
+    function setSplit(pct) {
+      currentPct = Math.max(0, Math.min(100, pct));
+      beforeLayer.style.clipPath = `inset(0 ${100 - currentPct}% 0 0)`;
+      divider.style.left = `${currentPct}%`;
+      handle.style.left = `${currentPct}%`;
+    }
+
+    function updateFromClientX(clientX) {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      const pct = ((clientX - rect.left) / rect.width) * 100;
+      setSplit(pct);
+    }
+
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX);
+    });
+
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      updateFromClientX(e.clientX);
+    });
+
+    stage.addEventListener('pointerup', (e) => {
+      dragging = false;
+      try { stage.releasePointerCapture(e.pointerId); } catch (_) {}
+    });
+
+    stage.addEventListener('pointercancel', () => { dragging = false; });
+
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setSplit(currentPct - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); setSplit(currentPct + 5); }
+    });
+
+    function selectDemo(idx) {
+      const item = DEMOS[idx];
+      beforeImg.src = item.before;
+      afterImg.src = item.after;
+      demoTitle.textContent = item.title;
+      demoRes.textContent = `${item.beforeRes} → ${item.afterRes}`;
+      demoCfg.textContent = item.cfg;
+      badgeBefore.textContent = `BEFORE (${item.beforeRes})`;
+      badgeAfter.textContent = `AFTER • Krea2 Tile v1 (${item.afterRes})`;
+      setSplit(50);
+      document.querySelectorAll('.thumb-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === idx);
+      });
+    }
+
+    DEMOS.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'thumb-btn' + (idx === 0 ? ' active' : '');
+      btn.innerHTML = `<img src="${item.after}" alt="${item.label}" loading="lazy" /><div class="thumb-label">${item.label}</div>`;
+      btn.addEventListener('click', () => selectDemo(idx));
+      thumbStrip.appendChild(btn);
+    });
+
+    setSplit(50);
+  </script>
+</body>
+</html>
