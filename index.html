@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xabsurd — AI Model Trainer & ComfyUI Custom Node Developer</title>
-  <meta name="description" content="Indie AI model trainer & ComfyUI developer building lightweight ControlNets, Tile upscalers, LoRAs, and zero-dependency ComfyUI custom nodes. Open for commissions." />
-  <meta property="og:title" content="Xabsurd — AI Model Trainer & ComfyUI Developer" />
-  <meta property="og:description" content="Creator of Krea 2 & MOSS RGB Tile ControlNets (LLLite), LoRAs, and ComfyUI custom nodes. Interactive 4x Before/After demos & custom commissions." />
+  <title>Xabsurd — AI Model Trainer, ComfyUI Systems &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Independent AI model trainer &amp; ComfyUI systems engineer building lightweight Krea 2 &amp; MOSS RGB Tile ControlNets, zero-dependency ComfyUI V3 nodes (merged in ComfyUI-Manager), diffusion training frameworks, and full-stack AI apps." />
+  <meta property="og:title" content="Xabsurd — AI Model Trainer &amp; ComfyUI Systems Engineer" />
+  <meta property="og:description" content="Creator of Krea 2 &amp; MOSS-Image Tile ControlNets (merged in ComfyUI-Manager), diffusion-pipe-pioneer, and full-stack AI tools. Interactive 4x Before/After demos." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://xabsurd.github.io/" />
   <meta property="og:image" content="https://xabsurd.github.io/assets/showcase/drone_cat_after.webp" />
@@ -25,6 +25,8 @@
       --accent-soft: rgba(74, 222, 128, 0.14);
       --accent-2: #60a5fa;
       --accent-2-soft: rgba(96, 165, 250, 0.14);
+      --accent-amber: #fbbf24;
+      --accent-amber-soft: rgba(251, 191, 36, 0.14);
       --radius: 16px;
       --max-w: 1120px;
     }
@@ -49,6 +51,15 @@
     }
 
     a { color: inherit; text-decoration: none; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #dbeafe;
+    }
 
     .container {
       width: 100%;
@@ -144,7 +155,7 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 48px;
+      padding: 72px 0 44px;
     }
 
     .status-pill {
@@ -177,10 +188,10 @@
     }
 
     h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
       line-height: 1.12;
       letter-spacing: -0.035em;
-      max-width: 860px;
+      max-width: 880px;
       margin-bottom: 18px;
     }
 
@@ -192,8 +203,8 @@
 
     .hero-sub {
       color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 720px;
+      font-size: 1.06rem;
+      max-width: 760px;
       margin-bottom: 28px;
     }
 
@@ -201,7 +212,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 40px;
+      margin-bottom: 38px;
     }
 
     .stats-grid {
@@ -218,21 +229,21 @@
     }
 
     .stat-val {
-      font-size: 1.5rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       color: var(--text);
     }
 
     .stat-label {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
     /* Sections */
     section {
-      padding: 56px 0;
+      padding: 52px 0;
     }
 
     .section-head {
@@ -241,7 +252,7 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .section-kicker {
@@ -262,8 +273,66 @@
     .section-desc {
       color: var(--muted);
       font-size: 0.96rem;
-      max-width: 640px;
+      max-width: 680px;
       margin-top: 6px;
+    }
+
+    /* Model Switcher Tabs */
+    .model-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .model-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .model-tab:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .model-tab.active {
+      background: var(--bg-card-hover);
+      color: var(--text);
+      border-color: rgba(74, 222, 128, 0.42);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    .model-tab .tab-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #86efac;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .model-tab.blue.active {
+      border-color: rgba(96, 165, 250, 0.45);
+    }
+
+    .model-tab.blue .tab-badge {
+      background: var(--accent-2-soft);
+      color: #93c5fd;
     }
 
     /* Interactive Before/After Showcase */
@@ -311,6 +380,12 @@
       background: var(--accent-soft);
       border-color: rgba(74, 222, 128, 0.3);
       color: #86efac;
+    }
+
+    .meta-tag.blue {
+      background: var(--accent-2-soft);
+      border-color: rgba(96, 165, 250, 0.32);
+      color: #93c5fd;
     }
 
     .compare-stage-wrap {
@@ -416,11 +491,21 @@
       border-color: rgba(74, 222, 128, 0.35);
     }
 
+    .badge-right.blue {
+      background: rgba(10, 22, 42, 0.86);
+      color: #93c5fd;
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+
     .thumb-strip {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 10px;
       margin-top: 14px;
+    }
+
+    .thumb-strip.compact {
+      grid-template-columns: repeat(2, minmax(0, 240px));
     }
 
     .thumb-btn {
@@ -444,6 +529,11 @@
     .thumb-btn.active {
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(74, 222, 128, 0.22);
+    }
+
+    .thumb-btn.blue.active {
+      border-color: var(--accent-2);
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.24);
     }
 
     .thumb-btn img {
@@ -475,6 +565,34 @@
       color: var(--muted);
     }
 
+    /* Engineering Highlights Strip */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .highlight-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .highlight-box h3 {
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .highlight-box p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
     /* Projects Grid */
     .cards-grid {
       display: grid;
@@ -501,9 +619,16 @@
 
     .card-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .pill {
@@ -522,6 +647,12 @@
       border-color: rgba(74, 222, 128, 0.28);
     }
 
+    .pill.amber {
+      background: var(--accent-amber-soft);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.30);
+    }
+
     .card h3 {
       font-size: 1.15rem;
       letter-spacing: -0.02em;
@@ -529,8 +660,24 @@
 
     .card p {
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       flex: 1;
+    }
+
+    .card-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .spec-chip {
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     .card-links {
@@ -637,9 +784,11 @@
 
     @media (max-width: 900px) {
       .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .highlights-grid { grid-template-columns: 1fr; }
       .services-grid { grid-template-columns: 1fr; }
       .cards-grid { grid-template-columns: 1fr; }
       .thumb-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .thumb-strip.compact { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 640px) {
@@ -658,7 +807,7 @@
         <span>Xabsurd</span>
       </a>
       <nav class="nav-links">
-        <a href="#showcase">Live Demo</a>
+        <a href="#showcase">Live Demos</a>
         <a href="#projects">Open Source</a>
         <a href="#commissions">Commissions</a>
       </nav>
@@ -673,13 +822,13 @@
       <div class="container">
         <div class="status-pill">
           <span class="pulse"></span>
-          Open for Custom LoRA, ControlNet &amp; ComfyUI Commissions
+          Open for Remote AI Engineering, Custom ControlNets &amp; ComfyUI Commissions
         </div>
         <h1>
-          <span class="gradient-text">AI Model Trainer &amp; ComfyUI Systems Engineer</span>
+          <span class="gradient-text">AI Model Trainer, ComfyUI Systems &amp; Full-Stack Engineer</span>
         </h1>
         <p class="hero-sub">
-          I train lightweight ControlNets, high-resolution Tile restoration adapters, and image/video LoRAs — and build zero-dependency ComfyUI custom nodes and production web frontends around them.
+          I architect and train lightweight DiT Tile ControlNets (<strong>Krea 2</strong> &amp; <strong>MOSS-Image</strong>), maintain open-source diffusion training pipelines, build zero-dependency ComfyUI V3 nodes listed in official <strong>ComfyUI-Manager</strong>, and ship production web/desktop AI tools.
         </p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="mailto:absurd570@gmail.com?subject=Custom%20AI%20%2F%20ComfyUI%20Inquiry">
@@ -698,20 +847,20 @@
 
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-val">1536 / 2048</div>
-            <div class="stat-label">Native Multi-AR Tile Training</div>
+            <div class="stat-val">ComfyUI-Manager</div>
+            <div class="stat-label">Official Listing Merged (PR #3726)</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">135 MB</div>
-            <div class="stat-label">Direct RGB LLLite ControlNet</div>
+            <div class="stat-val">68 MB / 135 MB</div>
+            <div class="stat-label">MOSS &amp; Krea 2 Tile ControlNets</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">8 Steps</div>
-            <div class="stat-label">4x Restoration on krea2_turbo</div>
+            <div class="stat-val">8-Step 4x</div>
+            <div class="stat-label">Multi-AR 1536 / 2048 Restoration</div>
           </div>
           <div class="stat-card">
-            <div class="stat-val">Zero Deps</div>
-            <div class="stat-label">Native ComfyUI V3 Node API</div>
+            <div class="stat-val">PyTorch · TS · Rust</div>
+            <div class="stat-label">Models, ComfyUI V3, WebGPU &amp; Systems</div>
           </div>
         </div>
       </div>
@@ -721,20 +870,31 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Interactive 4x Before / After Demo</div>
-            <h2>Krea 2 High-Res Tile ControlNet (LLLite v1.0)</h2>
-            <p class="section-desc">
+            <div class="section-kicker">Interactive Before / After Demos</div>
+            <h2 id="showcaseHeading">Krea 2 High-Res Tile ControlNet (LLLite v1.0)</h2>
+            <p class="section-desc" id="showcaseDesc">
               Drag the slider to inspect 4x restoration on real-world compressed web JPEGs, 3D game art, architecture, and macro photography — all rendered in 8 steps on <code>krea2_turbo_bf16</code>.
             </p>
           </div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" href="https://github.com/Xabsurd/ComfyUI-Krea2-LLLite" target="_blank" rel="noopener">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;" id="showcaseActions">
+            <a class="btn btn-primary btn-sm" id="showcasePrimaryLink" href="https://github.com/Xabsurd/ComfyUI-Krea2-LLLite" target="_blank" rel="noopener">
               ComfyUI Node (GitHub)
             </a>
-            <a class="btn btn-secondary btn-sm" href="https://huggingface.co/Xabsurd" target="_blank" rel="noopener">
+            <a class="btn btn-secondary btn-sm" id="showcaseSecondaryLink" href="https://huggingface.co/Xabsurd" target="_blank" rel="noopener">
               Hugging Face Models
             </a>
           </div>
+        </div>
+
+        <div class="model-tabs" role="tablist" aria-label="Select Tile ControlNet model demo">
+          <button type="button" class="model-tab active" data-model="krea2" role="tab" aria-selected="true">
+            <span>Krea 2 Tile (LLLite v1.0)</span>
+            <span class="tab-badge">135 MB · 6 Demos</span>
+          </button>
+          <button type="button" class="model-tab blue" data-model="moss" role="tab" aria-selected="false">
+            <span>MOSS-Image Tile (Beta 3)</span>
+            <span class="tab-badge">68 MB · HF Open</span>
+          </button>
         </div>
 
         <div class="showcase-shell">
@@ -749,7 +909,7 @@
 
           <div class="compare-stage-wrap">
             <div class="compare-stage" id="compareStage" tabindex="0" aria-label="Before and after comparison slider">
-              <img id="afterImg" src="assets/showcase/drone_cat_after.webp" alt="After Krea 2 Tile 4x restoration" />
+              <img id="afterImg" src="assets/showcase/drone_cat_after.webp" alt="After Tile ControlNet restoration" />
               <div class="compare-before-layer" id="beforeLayer">
                 <img id="beforeImg" src="assets/showcase/drone_cat_before.webp" alt="Before low-resolution input" />
               </div>
@@ -763,8 +923,29 @@
           <div class="thumb-strip" id="thumbStrip"></div>
 
           <div class="showcase-footer">
-            <span>Direct RGB Q/K/V injection • Anti-4:2:0 JPEG &amp; anti-ringing • Zero extra Python dependencies</span>
-            <span>Open-source ComfyUI V3 inference node on GitHub</span>
+            <span id="showcaseFooterLeft">Direct RGB Q/K/V injection • Anti-4:2:0 JPEG &amp; anti-ringing • Zero extra Python dependencies</span>
+            <span id="showcaseFooterRight">Officially listed in ComfyUI-Manager (PR #3726 Merged)</span>
+          </div>
+        </div>
+
+        <div class="highlights-grid">
+          <div class="highlight-box">
+            <h3>Lightweight Independent Control</h3>
+            <p>
+              Both <strong>Krea 2 (135 MB)</strong> and <strong>MOSS-Image Beta 3 (68 MB)</strong> inject control through standalone residual / LLLite branches — keeping full LoRA compatibility and pixel-identical zero-strength bypass.
+            </p>
+          </div>
+          <div class="highlight-box">
+            <h3>Real-World Degradation &amp; Kernel Fixes</h3>
+            <p>
+              Engineered online anti-4:2:0 JPEG &amp; anti-ringing degradation pipelines, native 1536/2048 multi-AR bucketing, Ampere cuDNN SDPA backward fixes, and MOSS-Image INT8 attention patches.
+            </p>
+          </div>
+          <div class="highlight-box">
+            <h3>Production ComfyUI V3 &amp; Systems</h3>
+            <p>
+              Zero-dependency nodes built on ComfyUI's modern V3 <code>comfy_api.latest</code> schema with automated unit tests, upstream ComfyUI-Manager integration, plus full-stack WebGPU &amp; Rust OSS work.
+            </p>
           </div>
         </div>
       </div>
@@ -774,10 +955,10 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Featured Work</div>
-            <h2>Open-Source ComfyUI Nodes &amp; Released Models</h2>
+            <div class="section-kicker">Featured Work &amp; Highlights</div>
+            <h2>Open-Source ComfyUI Nodes, Training Forks &amp; Systems</h2>
             <p class="section-desc">
-              Production-tested inference plugins, ControlNet architectures, and developer tools maintained under <strong>Xabsurd</strong>.
+              Production-tested inference plugins, ControlNet architectures, diffusion training pipelines, and full-stack engineering maintained under <strong>Xabsurd</strong>.
             </p>
           </div>
         </div>
@@ -785,39 +966,110 @@
         <div class="cards-grid">
           <article class="card">
             <div class="card-top">
-              <span class="pill green">ComfyUI V3 Node + ControlNet</span>
+              <div class="pill-row">
+                <span class="pill green">ComfyUI V3 Node</span>
+                <span class="pill amber">ComfyUI-Manager Merged</span>
+              </div>
             </div>
             <h3>ComfyUI-Krea2-LLLite</h3>
             <p>
-              Independent RGB Tile ControlNet (LLLite, 135 MB, rank 64) for Krea 2 Raw &amp; Turbo. Injects control directly into image-token Q/K/V projections with zero extra dependencies, full LoRA compatibility, and an optional VAE Color Guide node.
+              Independent direct-RGB Tile ControlNet (LLLite, 135 MB, rank 64) for Krea 2 Raw &amp; Turbo. Achieves crisp 8-step 4x real-world restoration with zero extra Python dependencies, optional VAE Color Guide, and 18/18 passing unit tests.
             </p>
+            <div class="card-specs">
+              <span class="spec-chip">135 MB</span>
+              <span class="spec-chip">8-Step Turbo</span>
+              <span class="spec-chip">18/18 Tests</span>
+              <span class="spec-chip">Zero Deps</span>
+            </div>
             <div class="card-links">
               <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-Krea2-LLLite" target="_blank" rel="noopener">GitHub Repo</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Comfy-Org/ComfyUI-Manager/pull/3726" target="_blank" rel="noopener">Manager PR #3726</a>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top">
-              <span class="pill green">ComfyUI Node + HF Model</span>
+              <div class="pill-row">
+                <span class="pill green">HF Open Weights + V3 Node</span>
+                <span class="pill amber">ComfyUI-Manager Merged</span>
+              </div>
             </div>
-            <h3>ComfyUI-MOSS-LLLite</h3>
+            <h3>MOSS-Image Tile Control &amp; ComfyUI-MOSS-LLLite</h3>
             <p>
-              Anima-style independent RGB LLLite Tile ControlNet and ComfyUI inference node for MOSS-Image, enabling high-resolution restoration and controllable detail enhancement.
+              Tile ControlNet suite for MOSS-Image-Base &amp; SFT: <strong>Beta 3 (68 MB)</strong> independent residual branch for continuous strength tuning with pixel-identical bypass at <code>strength=0</code>, plus <strong>Beta 2</strong> built-in-node LoRA and reference/color-guide utilities.
             </p>
+            <div class="card-specs">
+              <span class="spec-chip">68 MB Beta 3</span>
+              <span class="spec-chip">MOSS-SFT / Base</span>
+              <span class="spec-chip">Zero Bypass</span>
+              <span class="spec-chip">HF Weights</span>
+            </div>
             <div class="card-links">
-              <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-MOSS-LLLite" target="_blank" rel="noopener">GitHub Repo</a>
               <a class="btn btn-secondary btn-sm" href="https://huggingface.co/Xabsurd/MOSS-Image-Tile-Control" target="_blank" rel="noopener">Hugging Face</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-MOSS-LLLite" target="_blank" rel="noopener">GitHub Repo</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="jumpMossDemo">Try Live Demo ↑</button>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top">
-              <span class="pill">ComfyUI Utility</span>
+              <div class="pill-row">
+                <span class="pill">PyTorch / DeepSpeed</span>
+                <span class="pill green">Maintained Fork</span>
+              </div>
+            </div>
+            <h3>diffusion-pipe-pioneer</h3>
+            <p>
+              Maintained <code>diffusion-pipe</code> training fork synced with upstream, adding Qwen-Image-2.1 Edit, FLUX 3 Klein, MOSS-Image (with INT8 attention fix), multi-reference image support, and shared scheduler, optimizer, and block-offloading improvements.
+            </p>
+            <div class="card-specs">
+              <span class="spec-chip">Qwen-Image-2.1</span>
+              <span class="spec-chip">FLUX 3 Klein</span>
+              <span class="spec-chip">MOSS INT8 Fix</span>
+              <span class="spec-chip">Block Offload</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/diffusion-pipe-pioneer" target="_blank" rel="noopener">GitHub Repo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="pill-row">
+                <span class="pill">Next.js 14 · NestJS · WebGPU</span>
+                <span class="pill green">Live Web App</span>
+              </div>
+            </div>
+            <h3>QIJING — AI World Engine &amp; 3D Spatial Workspace</h3>
+            <p>
+              Full-stack TypeScript monorepo combining a <strong>2M-character TXT/EPUB novel-to-worldbuilding ingestion pipeline</strong>, native <strong>WebGPU / WGSL + Three.js</strong> 3D spatial archive UI with automatic 2D fallback, long-term memory, and multi-model token budget governance.
+            </p>
+            <div class="card-specs">
+              <span class="spec-chip">WebGPU / WGSL</span>
+              <span class="spec-chip">2M-Char Novel Pipe</span>
+              <span class="spec-chip">Next.js + NestJS</span>
+              <span class="spec-chip">Playwright E2E</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-secondary btn-sm" href="https://personality.xabsurd.site/" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <div class="pill-row">
+                <span class="pill">ComfyUI Utility</span>
+              </div>
             </div>
             <h3>ComfyUI-Index-Translate</h3>
             <p>
-              Local prompt translation nodes for ComfyUI supporting 32 languages, 2B/9B/35B model tiers, automatic model download, simple/pro UI modes, and optional CPU offloading.
+              Local prompt translation nodes for ComfyUI supporting 32 languages, 2B/9B/35B model tiers, automatic model downloads, simple/pro UI modes, and optional CPU offloading for low-VRAM workflows.
             </p>
+            <div class="card-specs">
+              <span class="spec-chip">32 Languages</span>
+              <span class="spec-chip">2B / 9B / 35B</span>
+              <span class="spec-chip">CPU Offload</span>
+            </div>
             <div class="card-links">
               <a class="btn btn-secondary btn-sm" href="https://github.com/Xabsurd/ComfyUI-Index-Translate" target="_blank" rel="noopener">GitHub Repo</a>
             </div>
@@ -825,12 +1077,20 @@
 
           <article class="card">
             <div class="card-top">
-              <span class="pill">Open-Source Models &amp; Systems</span>
+              <div class="pill-row">
+                <span class="pill">HF Adapters &amp; Rust OSS</span>
+              </div>
             </div>
-            <h3>Hugging Face Releases &amp; Rust OSS</h3>
+            <h3>Hugging Face Models &amp; Rust SFTP Engine</h3>
             <p>
-              Published open-source utility adapters on Hugging Face (<strong>MOSS-Image-Tile-Control</strong>, <strong>Clothing-Extractor</strong>), plus systems engineering contributions such as 8-way parallel SFTP downloads &amp; 16 MiB SSH window optimization in Rust/Tauri.
+              Published open-source utility adapters on Hugging Face (<strong>MOSS-Image-Tile-Control</strong>, <strong>Clothing-Extractor</strong>), plus upstream Rust/Tauri systems engineering: 8-way concurrent multi-region SFTP downloads &amp; 16 MiB SSH channel window tuning.
             </p>
+            <div class="card-specs">
+              <span class="spec-chip">Clothing-Extractor</span>
+              <span class="spec-chip">Rust / Tokio</span>
+              <span class="spec-chip">8-Way SFTP</span>
+              <span class="spec-chip">16 MiB Window</span>
+            </div>
             <div class="card-links">
               <a class="btn btn-secondary btn-sm" href="https://huggingface.co/Xabsurd" target="_blank" rel="noopener">Hugging Face</a>
               <a class="btn btn-secondary btn-sm" href="https://github.com/macnev2013/anySCP/pull/178" target="_blank" rel="noopener">Rust SFTP PR #178</a>
@@ -859,7 +1119,7 @@
             <div class="price-tag">Flexible Pricing</div>
             <ul class="service-list">
               <li>Character, visual style, product &amp; brand LoRAs</li>
-              <li>Krea 2, Flux, MiniMax, Wan &amp; open-source bases</li>
+              <li>Krea 2, MOSS, Flux, Qwen-Image, Wan &amp; open-source bases</li>
               <li>Dataset curation, captioning &amp; multi-epoch validation</li>
               <li>Private delivery + ready-to-use ComfyUI workflow</li>
             </ul>
@@ -874,7 +1134,7 @@
               <li>Zero-dependency Python V3 custom nodes</li>
               <li>High-res tiled upscaling &amp; batch processing workflows</li>
               <li>Model architecture patches &amp; VRAM/speed optimization</li>
-              <li>Clean web frontend UI wrapped around ComfyUI API</li>
+              <li>Clean Vue / React / Next.js frontend around ComfyUI API</li>
             </ul>
             <a class="btn btn-primary btn-sm" href="mailto:absurd570@gmail.com?subject=Custom%20ComfyUI%20Node%20%2F%20Pipeline%20Inquiry">Request Custom Dev</a>
           </div>
@@ -895,7 +1155,7 @@
 
         <div class="cta-banner">
           <div>
-            <h3>Have a specific model, workflow, or tool in mind?</h3>
+            <h3>Have a specific model, workflow, or AI tool in mind?</h3>
             <p>
               Email me directly at <strong>absurd570@gmail.com</strong> with your target base model, references, and timeline — I usually reply within 24 hours with a clear plan and quote.
             </p>
@@ -911,7 +1171,7 @@
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 Xabsurd — Independent AI Developer &amp; Model Trainer</div>
+      <div>© 2026 Xabsurd — AI Model Trainer, ComfyUI Systems &amp; Full-Stack Engineer</div>
       <div class="social-row">
         <a href="mailto:absurd570@gmail.com">absurd570@gmail.com</a>
         <a href="https://github.com/Xabsurd" target="_blank" rel="noopener">GitHub</a>
@@ -921,68 +1181,116 @@
   </footer>
 
   <script>
-    const DEMOS = [
-      {
-        id: 'drone_cat',
-        label: 'Real Drone Cat',
-        title: 'Real Drone Cat (22KB Web JPEG)',
-        before: 'assets/showcase/drone_cat_before.webp',
-        after: 'assets/showcase/drone_cat_after.webp',
-        beforeRes: '550×366',
-        afterRes: '2200×1464',
-        cfg: '4x • 8-step Turbo • str=0.78'
+    const MODEL_SETS = {
+      krea2: {
+        theme: 'green',
+        heading: 'Krea 2 High-Res Tile ControlNet (LLLite v1.0)',
+        desc: 'Drag the slider to inspect 4x restoration on real-world compressed web JPEGs, 3D game art, architecture, and macro photography — all rendered in 8 steps on <code>krea2_turbo_bf16</code>.',
+        primaryLabel: 'ComfyUI Node (GitHub)',
+        primaryHref: 'https://github.com/Xabsurd/ComfyUI-Krea2-LLLite',
+        secondaryLabel: 'Manager PR #3726 (Merged)',
+        secondaryHref: 'https://github.com/Comfy-Org/ComfyUI-Manager/pull/3726',
+        badgeAfterPrefix: 'AFTER • Krea2 Tile v1',
+        footerLeft: 'Direct RGB Q/K/V injection (135 MB) • Anti-4:2:0 JPEG & anti-ringing • Zero extra Python dependencies',
+        footerRight: 'Officially listed in ComfyUI-Manager (PR #3726 Merged)',
+        demos: [
+          {
+            id: 'drone_cat',
+            label: 'Real Drone Cat',
+            title: 'Real Drone Cat (22KB Web JPEG)',
+            before: 'assets/showcase/drone_cat_before.webp',
+            after: 'assets/showcase/drone_cat_after.webp',
+            beforeRes: '550×366',
+            afterRes: '2200×1464',
+            cfg: '4x • 8-step Turbo • str=0.78'
+          },
+          {
+            id: 'jetpack_cat',
+            label: 'OW2 Jetpack Cat',
+            title: 'Overwatch 2 Jetpack Cat (3D Game Art)',
+            before: 'assets/showcase/jetpack_cat_before.webp',
+            after: 'assets/showcase/jetpack_cat_after.webp',
+            beforeRes: '600×463',
+            afterRes: '2400×1848',
+            cfg: '4x • 8-step Turbo • str=0.70'
+          },
+          {
+            id: 'venice_canal',
+            label: 'Venice Canal',
+            title: 'Venice Canal Architecture (4x Detail Recovery)',
+            before: 'assets/showcase/venice_canal_before.webp',
+            after: 'assets/showcase/venice_canal_after.webp',
+            beforeRes: '456×324',
+            afterRes: '1824×1296',
+            cfg: '4x • 8-step Turbo • str=0.75'
+          },
+          {
+            id: 'tiger_portrait',
+            label: 'Tiger Portrait',
+            title: 'Wildlife Fur & Whiskers Restoration',
+            before: 'assets/showcase/tiger_portrait_before.webp',
+            after: 'assets/showcase/tiger_portrait_after.webp',
+            beforeRes: '456×324',
+            afterRes: '1824×1296',
+            cfg: '4x • 8-step Turbo • str=0.75'
+          },
+          {
+            id: 'scifi_mecha',
+            label: 'Sci-Fi Mecha',
+            title: 'Hard-Surface Sci-Fi Mecha Concept',
+            before: 'assets/showcase/scifi_mecha_before.webp',
+            after: 'assets/showcase/scifi_mecha_after.webp',
+            beforeRes: '544×272',
+            afterRes: '2176×1088',
+            cfg: '4x • 8-step Turbo • str=0.75'
+          },
+          {
+            id: 'butterfly',
+            label: 'Butterfly Macro',
+            title: 'Macro Wing Texture & Bokeh Cleanup',
+            before: 'assets/showcase/butterfly_before.webp',
+            after: 'assets/showcase/butterfly_after.webp',
+            beforeRes: '324×456',
+            afterRes: '1296×1824',
+            cfg: '4x • 8-step Turbo • str=0.75'
+          }
+        ]
       },
-      {
-        id: 'jetpack_cat',
-        label: 'OW2 Jetpack Cat',
-        title: 'Overwatch 2 Jetpack Cat (3D Game Art)',
-        before: 'assets/showcase/jetpack_cat_before.webp',
-        after: 'assets/showcase/jetpack_cat_after.webp',
-        beforeRes: '600×463',
-        afterRes: '2400×1848',
-        cfg: '4x • 8-step Turbo • str=0.70'
-      },
-      {
-        id: 'venice_canal',
-        label: 'Venice Canal',
-        title: 'Venice Canal Architecture (4x Detail Recovery)',
-        before: 'assets/showcase/venice_canal_before.webp',
-        after: 'assets/showcase/venice_canal_after.webp',
-        beforeRes: '456×324',
-        afterRes: '1824×1296',
-        cfg: '4x • 8-step Turbo • str=0.75'
-      },
-      {
-        id: 'tiger_portrait',
-        label: 'Tiger Portrait',
-        title: 'Wildlife Fur & Whiskers Restoration',
-        before: 'assets/showcase/tiger_portrait_before.webp',
-        after: 'assets/showcase/tiger_portrait_after.webp',
-        beforeRes: '456×324',
-        afterRes: '1824×1296',
-        cfg: '4x • 8-step Turbo • str=0.75'
-      },
-      {
-        id: 'scifi_mecha',
-        label: 'Sci-Fi Mecha',
-        title: 'Hard-Surface Sci-Fi Mecha Concept',
-        before: 'assets/showcase/scifi_mecha_before.webp',
-        after: 'assets/showcase/scifi_mecha_after.webp',
-        beforeRes: '544×272',
-        afterRes: '2176×1088',
-        cfg: '4x • 8-step Turbo • str=0.75'
-      },
-      {
-        id: 'butterfly',
-        label: 'Butterfly Macro',
-        title: 'Macro Wing Texture & Bokeh Cleanup',
-        before: 'assets/showcase/butterfly_before.webp',
-        after: 'assets/showcase/butterfly_after.webp',
-        beforeRes: '324×456',
-        afterRes: '1296×1824',
-        cfg: '4x • 8-step Turbo • str=0.75'
+      moss: {
+        theme: 'blue',
+        heading: 'MOSS-Image Tile Control (Beta 3 · 68 MB)',
+        desc: 'Independent lightweight residual Tile ControlNet for <code>MOSS-Image-SFT</code> — preserves composition and local outlines while regenerating crisp textures, with continuous strength control and pixel-identical bypass at <code>strength=0</code>.',
+        primaryLabel: 'Download Weights (Hugging Face)',
+        primaryHref: 'https://huggingface.co/Xabsurd/MOSS-Image-Tile-Control',
+        secondaryLabel: 'ComfyUI Node (GitHub)',
+        secondaryHref: 'https://github.com/Xabsurd/ComfyUI-MOSS-LLLite',
+        badgeAfterPrefix: 'AFTER • MOSS Tile Beta 3',
+        footerLeft: 'Independent residual branch (68 MB) • Compatible with SFT INT8 & acceleration LoRAs • Pixel-identical str=0 bypass',
+        footerRight: 'Open weights on Hugging Face • Listed in ComfyUI-Manager',
+        demos: [
+          {
+            id: 'moss_drone_cat',
+            label: 'Drone Cat (MOSS)',
+            title: 'Flying Cat Detail Regeneration (MOSS Beta 3 · Epoch 2)',
+            before: 'assets/showcase/moss_drone_cat_before.webp',
+            after: 'assets/showcase/moss_drone_cat_after.webp',
+            beforeRes: 'Blurred Input',
+            afterRes: '2192×1456',
+            cfg: 'MOSS-Image-SFT • Beta 3 ep2 • 68 MB'
+          },
+          {
+            id: 'moss_jetpack_cat',
+            label: 'Jetpack Cat (MOSS)',
+            title: 'Jetpack Cat 3D Render Refinement (MOSS Beta 3 · Epoch 2)',
+            before: 'assets/showcase/moss_jetpack_cat_before.webp',
+            after: 'assets/showcase/moss_jetpack_cat_after.webp',
+            beforeRes: 'Blurred Input',
+            afterRes: '1200×912',
+            cfg: 'MOSS-Image-SFT • Beta 3 ep2 • 68 MB'
+          }
+        ]
       }
-    ];
+    };
 
     const stage = document.getElementById('compareStage');
     const beforeLayer = document.getElementById('beforeLayer');
@@ -996,7 +1304,14 @@
     const badgeBefore = document.getElementById('badgeBefore');
     const badgeAfter = document.getElementById('badgeAfter');
     const thumbStrip = document.getElementById('thumbStrip');
+    const showcaseHeading = document.getElementById('showcaseHeading');
+    const showcaseDesc = document.getElementById('showcaseDesc');
+    const showcasePrimaryLink = document.getElementById('showcasePrimaryLink');
+    const showcaseSecondaryLink = document.getElementById('showcaseSecondaryLink');
+    const showcaseFooterLeft = document.getElementById('showcaseFooterLeft');
+    const showcaseFooterRight = document.getElementById('showcaseFooterRight');
 
+    let currentModelKey = 'krea2';
     let currentPct = 50;
     let dragging = false;
 
@@ -1038,30 +1353,68 @@
     });
 
     function selectDemo(idx) {
-      const item = DEMOS[idx];
+      const model = MODEL_SETS[currentModelKey];
+      const item = model.demos[idx];
       beforeImg.src = item.before;
       afterImg.src = item.after;
       demoTitle.textContent = item.title;
       demoRes.textContent = `${item.beforeRes} → ${item.afterRes}`;
       demoCfg.textContent = item.cfg;
+      demoCfg.className = `meta-tag ${model.theme}`;
       badgeBefore.textContent = `BEFORE (${item.beforeRes})`;
-      badgeAfter.textContent = `AFTER • Krea2 Tile v1 (${item.afterRes})`;
+      badgeAfter.textContent = `${model.badgeAfterPrefix} (${item.afterRes})`;
+      badgeAfter.className = `compare-badge badge-right${model.theme === 'blue' ? ' blue' : ''}`;
       setSplit(50);
       document.querySelectorAll('.thumb-btn').forEach((btn, i) => {
         btn.classList.toggle('active', i === idx);
       });
     }
 
-    DEMOS.forEach((item, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'thumb-btn' + (idx === 0 ? ' active' : '');
-      btn.innerHTML = `<img src="${item.after}" alt="${item.label}" loading="lazy" /><div class="thumb-label">${item.label}</div>`;
-      btn.addEventListener('click', () => selectDemo(idx));
-      thumbStrip.appendChild(btn);
+    function selectModel(modelKey) {
+      currentModelKey = modelKey;
+      const model = MODEL_SETS[modelKey];
+      showcaseHeading.textContent = model.heading;
+      showcaseDesc.innerHTML = model.desc;
+      showcasePrimaryLink.textContent = model.primaryLabel;
+      showcasePrimaryLink.href = model.primaryHref;
+      showcaseSecondaryLink.textContent = model.secondaryLabel;
+      showcaseSecondaryLink.href = model.secondaryHref;
+      showcaseFooterLeft.textContent = model.footerLeft;
+      showcaseFooterRight.textContent = model.footerRight;
+
+      document.querySelectorAll('.model-tab').forEach((tab) => {
+        const isActive = tab.getAttribute('data-model') === modelKey;
+        tab.classList.toggle('active', isActive);
+        tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      thumbStrip.innerHTML = '';
+      thumbStrip.classList.toggle('compact', model.demos.length <= 2);
+      model.demos.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `thumb-btn${model.theme === 'blue' ? ' blue' : ''}${idx === 0 ? ' active' : ''}`;
+        btn.innerHTML = `<img src="${item.after}" alt="${item.label}" loading="lazy" /><div class="thumb-label">${item.label}</div>`;
+        btn.addEventListener('click', () => selectDemo(idx));
+        thumbStrip.appendChild(btn);
+      });
+
+      selectDemo(0);
+    }
+
+    document.querySelectorAll('.model-tab').forEach((tab) => {
+      tab.addEventListener('click', () => selectModel(tab.getAttribute('data-model')));
     });
 
-    setSplit(50);
+    const jumpMossBtn = document.getElementById('jumpMossDemo');
+    if (jumpMossBtn) {
+      jumpMossBtn.addEventListener('click', () => {
+        selectModel('moss');
+        document.getElementById('showcase').scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+
+    selectModel('krea2');
 
     document.querySelectorAll('[data-email]').forEach((btn) => {
       btn.addEventListener('click', async () => {
